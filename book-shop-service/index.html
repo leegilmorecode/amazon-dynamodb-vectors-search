@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gilmore Books</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">GILMORE BOOKS · A DYNAMODB VECTOR SEARCH DEMO</p>
+        <h1>Find your next story.</h1>
+        <p>Search by mood, setting or feeling, not just by title.</p>
+      </header>
+      <section>
+        <h2>Search the shelves</h2>
+        <form id="search-form">
+          <label
+            >What are you looking for?<textarea
+              name="query"
+              required
+              maxlength="4000"
+              placeholder="A cosy mystery set by the sea"
+            ></textarea>
+          </label>
+          <div class="row">
+            <label
+              >Genre <span>(optional, exact match)</span
+              ><input name="genre" maxlength="100" placeholder="Mystery"
+            /></label>
+            <label
+              >Maximum price (£) <span>(optional)</span
+              ><input
+                name="maxPrice"
+                type="number"
+                min="0"
+                max="100000"
+                step="0.01"
+                placeholder="10.00"
+            /></label>
+          </div>
+          <button type="submit">Search books</button>
+        </form>
+        <p id="search-status" role="status" aria-live="polite"></p>
+        <div id="results"></div>
+      </section>
+      <section>
+        <h2>Add to the collection</h2>
+        <p>
+          Try the sample collection, or add your own book. Search results may
+          take a little time to update.
+        </p>
+        <button id="samples" class="secondary" type="button">
+          Add sample books
+        </button>
+        <form id="book-form">
+          <div class="row">
+            <label
+              >ID<input name="id" required maxlength="100" placeholder="book-1"
+            /></label>
+            <label>Title<input name="title" required maxlength="200" /></label>
+          </div>
+          <label
+            >Blurb<textarea name="blurb" required maxlength="4000"></textarea>
+          </label>
+          <div class="row">
+            <label
+              >Genre<input
+                name="genre"
+                required
+                maxlength="100"
+                placeholder="Mystery"
+            /></label>
+            <label
+              >Price (£)<input
+                name="price"
+                type="number"
+                required
+                min="0"
+                max="100000"
+                step="0.01"
+            /></label>
+          </div>
+          <button type="submit">Add book</button>
+        </form>
+        <p id="book-status" role="status" aria-live="polite"></p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

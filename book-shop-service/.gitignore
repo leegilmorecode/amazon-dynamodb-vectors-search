@@ -1,0 +1,15 @@
+*.js
+!vitest.config.js
+*.d.ts
+node_modules
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+
+# deploy outputs
+cdk-outputs.json
+
+# vite build output and local environment variables
+dist
+.env.local
